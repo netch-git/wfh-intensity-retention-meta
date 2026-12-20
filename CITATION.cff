@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it using the metadata below."
+title: "Does Work-From-Home Intensity Drive Divergent Effects on Retention, Job Satisfaction, and Work-Family Conflict? A Multilevel Meta-Analysis Integrated with Cross-National Remote-Work Open Data"
+type: software
+authors:
+  - family-names: Yamane
+    given-names: Koichi
+    orcid: "https://orcid.org/0009-0007-8227-5727"
+    affiliation: "Independent Researcher, Japan"
+year: 2026
+license: MIT
+repository-code: "https://github.com/netch-git/wfh-intensity-retention-meta"

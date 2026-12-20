@@ -1,0 +1,64 @@
+project:
+  slug: "2026_wfh_intensity_retention_meta"
+  title_en: "Does Work-From-Home Intensity Drive Divergent Effects on Retention, Job Satisfaction, and Work-Family Conflict? A Multilevel Meta-Analysis Integrated with Cross-National Remote-Work Open Data"
+  title_ja: "ハイブリッド勤務とフルリモート勤務は離職意図・職務満足・ワークファミリー葛藤に異なる効果をもたらすか：在宅勤務強度を軸とした多層メタ分析と欧米公開パネルデータの統合検証"
+  mode: "pilot"  # "pilot" or "full"
+  random_seed: 42
+
+literature_search:
+  publication_year_min: 2005
+  publication_year_max: 2026
+  databases:
+    - "OpenAlex API (filter + select)"
+    - "Semantic Scholar"
+    - "PubMed / PMC"
+    - "Crossref"
+    - "J-STAGE"
+    - "PsyArXiv"
+  query_terms:
+    intervention:
+      - "telework*"
+      - "telecommut*"
+      - "remote work"
+      - "work from home"
+      - "hybrid work"
+    outcome:
+      - "job satisfaction"
+      - "turnover"
+      - "retention"
+      - "work-family conflict"
+      - "burnout"
+    design:
+      - "survey"
+      - "experiment"
+      - "RCT"
+      - "longitudinal"
+      - "correlation"
+
+picos:
+  population: "Employed workers (excluding student tasks and unemployed samples)"
+  intervention_exposure: "Work-from-home / telework with identifiable intensity or category (hybrid 1-3 days/wk vs. full remote 4-5 days/wk vs. on-site); coded for forced vs. voluntary and era (pre-COVID, 2020-2021, 2022-2026)"
+  outcome: "Job satisfaction, turnover intention / retention, work-family conflict (WFC), work stress / burnout"
+  study_design: "Quantitative empirical studies (RCT, longitudinal, quasi-experimental, cross-sectional) reporting r, M/SD, or convertible t/F/beta with N (2005-2026)"
+  double_coding_min_kappa: 0.80
+
+macro_open_data:
+  merge_key:
+    - "iso3_country_code"
+    - "data_collection_year"
+  fallback_year_lag: 2
+  sources:
+    eurostat_lfsa_ehomp:
+      url: "https://ec.europa.eu/eurostat/databrowser/view/lfsa_ehomp/default/table"
+      coverage: "Annual European panel (usually/sometimes WFH by professional status, updated Dec 2026)"
+      variables: ["wfh_share_total", "wfh_usually", "wfh_sometimes"]
+    wfh_research_swaa:
+      url: "https://wfhresearch.com/data/"
+      coverage: "Monthly U.S. time series (updated 5th of each month; Excel/JSON + microdata)"
+      variables: ["wfh_share_monthly", "desired_wfh_days", "employer_planned_wfh_days"]
+
+analysis:
+  r_packages: ["metafor", "clubSandwich", "fixest"]
+  primary_effect_sizes: ["fisher_z_from_r", "hedges_g"]
+  meta_model: "three_level_reml_with_cr2_rve"
+  sensitivity_checks: ["contour_enhanced_funnel", "multilevel_egger", "trim_and_fill", "causal_design_only"]
