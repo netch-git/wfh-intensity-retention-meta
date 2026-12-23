@@ -1,0 +1,19 @@
+# Author metadata profiles for single-source manuscript builds
+# Used by scripts/apply_metadata.py to switch between anonymous review and camera-ready/preprint modes.
+
+anonymous:
+  authors:
+    - name: "Author Name (Anonymized for Peer Review)"
+      affiliation: "Affiliation Withheld for Double-Blind Review"
+  subtitle: "Anonymous Manuscript for Peer Review"
+  repository_url: "[Repository URL withheld for peer review]"
+  acknowledgements: "Withheld for double-blind peer review."
+
+camera_ready:
+  authors:
+    - name: "Koichi Yamane"
+      affiliation: "Independent Researcher, Japan"
+      orcid: "0009-0007-8227-5727"
+  subtitle: "Preprint Draft"
+  repository_url: "https://github.com/netch-git/wfh-intensity-retention-meta"
+  acknowledgements: "The author declares no external funding or conflicts of interest."

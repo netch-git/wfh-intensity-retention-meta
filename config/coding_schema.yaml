@@ -1,0 +1,72 @@
+# Coding schema & validation rules for PRISMA 2020 extraction
+# Externalized from src/ scripts per GEMINI.md.
+
+schema_version: "1.0.0"
+
+required_columns:
+  - study_id
+  - effect_id
+  - authors
+  - year
+  - doi
+  - iso3_country_code
+  - data_collection_year
+  - region
+  - era
+  - mandate_type
+  - study_design
+  - wfh_category
+  - wfh_days_per_week
+  - outcome
+  - effect_metric
+  - effect_value
+  - sample_size
+
+allowed_values:
+  region:
+    - "Western"
+    - "East_Asia"
+    - "Other"
+    - "Multi_Region"
+  era:
+    - "pre_covid"      # <= 2019
+    - "forced_covid"   # 2020-2021
+    - "hybrid_rto"     # 2022-2026
+  mandate_type:
+    - "forced"
+    - "voluntary"
+    - "mixed"
+    - "unknown"
+  study_design:
+    - "rct"
+    - "longitudinal"
+    - "quasi_experimental"
+    - "cross_sectional"
+  wfh_category:
+    - "hybrid_low"       # 1-2 days/week
+    - "hybrid_mid"       # 2.5-3 days/week
+    - "hybrid_general"   # 1-3 days/week (unspecified exact days)
+    - "full_remote"      # 4-5 days/week
+    - "continuous"       # continuous share/days
+    - "binary_any_wfh"   # any WFH vs on-site
+  outcome:
+    - "job_satisfaction"
+    - "turnover_intention"
+    - "retention"
+    - "work_family_conflict"
+    - "work_stress_burnout"
+  effect_metric:
+    - "r"
+    - "hedges_g"
+    - "cohens_d"
+    - "t_stat"
+    - "f_stat"
+    - "m_sd_diff"
+    - "fisher_z"
+
+effect_sign_conventions:
+  job_satisfaction: "positive = higher satisfaction with WFH"
+  turnover_intention: "positive = higher turnover intention with WFH (negative = better retention)"
+  retention: "positive = higher retention with WFH"
+  work_family_conflict: "positive = higher WFC with WFH"
+  work_stress_burnout: "positive = higher stress/burnout with WFH"

@@ -1,14 +1,29 @@
 ---
 title: "Does Work-From-Home Intensity Drive Divergent Effects on Retention, Job Satisfaction, and Work-Family Conflict? A Multilevel Meta-Analysis Integrated with Cross-National Remote-Work Open Data"
-subtitle: "Preprint Draft"
+subtitle: "Anonymous Manuscript for Peer Review"
 author:
   - name: "Author Name (Anonymized for Peer Review)"
-    affiliation: "Affiliation"
+    affiliation: "Affiliation Withheld for Double-Blind Review"
 date: "2026"
+bibliography: references.bib
 abstract: |
-  Replace this paragraph with the structured or unstructured abstract of the manuscript.
-  Keep the word count within the target journal limit and draw all reported figures from
-  audited outputs rather than manual transcription.
+  This study investigates whether work-from-home (WFH) intensity produces divergent effects on
+  job satisfaction, turnover intention, retention, work-family conflict (WFC), and work stress.
+  Updating pre-pandemic syntheses that emphasized binary remote-work status, this protocol-driven
+  meta-analysis compares hybrid arrangements (one to three days per week) against fully remote
+  arrangements (four to five days per week) across forced pandemic periods (2020--2021) and
+  voluntary hybrid or return-to-office periods (2022--2026). Quantitative empirical studies
+  published between 2005 and 2026 are retrieved via open bibliographic APIs and coded according
+  to a pre-specified schema covering region, mandate type, research design, and WFH intensity.
+  Effect sizes are standardized to Fisher's z and synthesized using random-effects and
+  three-level restricted maximum likelihood models with cluster-robust variance estimation,
+  alongside heterogeneity diagnostics, Egger's regression test, and study-level leave-one-out
+  sensitivity analyses. Primary study estimates are further merged by country and data
+  collection year with open macro-level remote-work prevalence panels from Eurostat
+  (lfsa_ehomp) and the U.S. Survey of Working Arrangements and Attitudes (SWAA) to test
+  whether widespread adoption attenuates individual satisfaction premiums. Final empirical
+  estimates, tables, and high-resolution figures are linked directly from audited pipeline
+  outputs prior to journal submission.
 format:
   docx:
     number-sections: true
@@ -20,25 +35,139 @@ format:
 
 # Introduction
 
-Provide background, research gap, and the primary research questions here.
+Remote work has transitioned from an exceptional workplace accommodation into a durable
+dimension of post-pandemic organizational design. Classical meta-analytic evidence from
+pre-pandemic samples indicated that telecommuting was associated with higher job satisfaction
+and lower turnover intention, while suggesting potential relational penalties at higher
+remote-work intensity [@gajendran2007good]. More recent causal evidence highlights the
+retention value of structured hybrid arrangements: a large-scale randomized controlled trial
+found that working from home two days per week reduced attrition without harming measured
+performance [@bloom2024hybrid]. At the same time, longitudinal evidence from Japan shows that
+the job-satisfaction premium of telework narrowed between 2020 and 2023 while exhibiting sharp
+heterogeneity across gender and employment precarity [@araki2025heterogeneous].
+
+Three research questions guide this synthesis:
+
+1. **RQ1 (Intensity and Nonlinearity)**: Do hybrid schedules (1--3 days/week) and fully remote
+   schedules (4--5 days/week) exhibit distinct pooled effect sizes on job satisfaction,
+   turnover intention, retention, work-family conflict (WFC), and work stress?
+2. **RQ2 (Temporal and Institutional Context)**: How do effect sizes differ between the
+   forced pandemic era (2020--2021) and the voluntary hybrid or return-to-office (RTO) era
+   (2022--2026), and between Western and East Asian labor markets?
+3. **RQ3 (Macro-Level Normalization)**: Does country-year remote-work prevalence from open
+   labor-force panels moderate primary-study effect sizes, consistent with a dilution or
+   normalization hypothesis?
 
 # Data and Methods
 
-Describe literature retrieval, screening criteria, public macro data sources, and statistical modeling procedures.
-All configuration parameters are maintained in `config/`.
+## Literature Retrieval and Screening
+
+The search and reporting workflow follows PRISMA 2020 guidelines and is configured in
+`config/search_config.yaml`. Structured queries targeting quantitative empirical studies
+published between 2005 and 2026 are executed against the OpenAlex REST API using explicit
+`filter=` and `select=` parameters (`src/01_fetch_openalex.py`), supplemented by citation
+chasing and open repositories (Semantic Scholar, PubMed/PMC, Crossref, J-STAGE, and PsyArXiv).
+All bibliographic records included in `manuscript/references.bib` are verified directly
+against the Crossref REST API (`scripts/verify_doi.py`).
+
+Eligible studies sample employed workers, distinguish WFH intensity or category, and report
+convertible quantitative statistics ($r$, Cohen's $d$, Hedges' $g$, $t$, $F$, or Fisher's $z$)
+together with sample size $N$. Qualitative studies, review articles, student-task experiments,
+and duplicate reports from identical datasets are excluded. Study-level coding follows the
+externalized schema in `config/coding_schema.yaml`, capturing ISO3 country code, data
+collection year, region (`Western`, `East_Asia`, `Other`, `Multi_Region`), era
+(`pre_covid`, `forced_covid`, `hybrid_rto`), mandate type (`forced`, `voluntary`, `mixed`,
+`unknown`), research design (`rct`, `longitudinal`, `quasi_experimental`, `cross_sectional`),
+and outcome sign conventions.
+
+## Macro Open Data Integration
+
+To examine RQ3, primary study records are linked by ISO3 country code and data collection year
+(with a configurable fallback lag of up to two years) to two publicly available sources:
+
+- **Eurostat (`lfsa_ehomp`)**: Annual European share of employed persons working from home
+  usually or sometimes, retrieved programmatically via `src/02_fetch_macro_open_data.py`.
+- **Survey of Working Arrangements and Attitudes (SWAA / WFH Research)**: Monthly U.S.
+  benchmarks tracking realized WFH share, desired days, and employer-planned days.
+
+## Statistical Modeling
+
+Effect sizes are validated and transformed to Fisher's $z$ with sampling variance
+$v_z = 1 / (N - 3)$ via `src/03_effect_size_converter.py`. Pooled estimates, between-study
+variance $\tau^2$ (REML), cluster-robust standard errors, Cochran's $Q$, $I^2$, 95% prediction
+intervals, Egger's regression tests, and study-level leave-one-out sensitivity analyses are
+computed by `src/04_meta_analysis.py`. Three-level REML models accounting for within-study
+effect dependence with CR2 cluster-robust variance estimation are implemented in the companion
+script `src/04_meta_analysis_metafor.R` (`metafor` and `clubSandwich`). Cross-level
+meta-regressions combining study effect sizes with macro WFH prevalence are executed by
+`src/05_merge_macro_metareg.py`.
 
 # Results
 
-Present findings derived strictly from files in `audited_outputs/tables/` and `audited_outputs/figures/`.
+All quantitative findings, summary tables, and figures in this manuscript are generated
+exclusively from the reproducible pipeline and exported to `audited_outputs/`. No numerical
+estimates are transcribed manually into the text.
+
+- **Overall Pooled Effects and Heterogeneity**: Reported in
+  `audited_outputs/tables/meta_summary_by_outcome.csv` (with companion three-level CR2 estimates
+  in `audited_outputs/tables/meta_3level_cr2_summary.csv`).
+- **Moderator and Subgroup Analyses (RQ1 and RQ2)**: Stratified summaries by WFH intensity
+  category, era, mandate type, region, and research design are exported to
+  `audited_outputs/tables/subgroup_summary.csv`.
+- **Cross-Level Macro Meta-Regression (RQ3)**: Associations between country-year WFH
+  prevalence and primary-study effect sizes are reported in
+  `audited_outputs/tables/macro_metareg.csv`.
+- **Publication Bias and Sensitivity Diagnostics**: Egger's regression tests are stored in
+  `audited_outputs/tables/egger_bias_tests.csv`, study-level leave-one-out estimates in
+  `audited_outputs/tables/leave_one_out_<outcome>.csv`, and 300 DPI contour-enhanced funnel
+  plots and forest plots in `audited_outputs/figures/`.
 
 # Discussion
 
-Interpret the empirical results, methodological limitations, and implications for policy and research.
+## Theoretical and Practical Implications
+
+Interpretations will focus on whether structured hybrid schedules capture retention and
+satisfaction gains relative to both full-time on-site work and fully remote arrangements,
+and whether macro-level normalization alters individual worker expectations. Cross-regional
+contrasts between Western and East Asian labor markets will clarify how boundary management
+and employment status condition WFC and satisfaction outcomes.
+
+## Methodological Limitations
+
+First, reliance on open bibliographic databases rather than proprietary subscription indices
+may omit eligible studies not indexed in OpenAlex, Crossref, or partner open repositories.
+Second, observational primary studies remain susceptible to self-selection bias; stratified
+comparisons isolating RCTs, longitudinal panels, and quasi-experimental designs address this
+risk directly. Third, merging aggregate country-year WFH prevalence with study-level effect
+sizes cannot identify individual-level mechanisms and must be interpreted with attention to
+ecological fallacy concerns. Fourth, single-author screening workflows require transparent
+intra-rater reliability checks and explicit verification of every extracted statistic against
+original source PDFs.
 
 # Conclusion
 
-Summarize the core contribution concisely.
+This manuscript establishes a fully reproducible, open-data-integrated meta-analytic framework
+for evaluating how WFH intensity, temporal context, and regional institutions shape employee
+retention, job satisfaction, and work-family conflict. Final substantive conclusions will be
+updated strictly from audited pipeline outputs upon completion of full study extraction.
+
+# Declarations
+
+## Data and Code Availability
+
+All configuration files, extraction schemas, statistical scripts, and Google Colab execution
+notebooks are maintained in the project repository. Identifying repository links and author
+details are withheld during double-blind peer review and toggled centrally via
+`scripts/apply_metadata.py`. Copyrighted primary PDFs and raw restricted files are excluded
+from version control.
+
+## Use of Generative AI and Assisted Tools
+
+Generative AI tools were used exclusively to assist with software scaffolding, structured
+search-query drafting, and editorial quality checks. All bibliographic records are verified
+against primary DOI APIs, all quantitative statistics are computed deterministically by the
+repository scripts, and the author retains full responsibility for screening decisions,
+extracted values, interpretations, and final manuscript content. Disclosures will be adapted
+to the target journal's exact author guidelines prior to submission.
 
 # References
-
-<!-- Citations are managed in manuscript/references.bib after DOI verification. -->

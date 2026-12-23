@@ -1,0 +1,52 @@
+# Manuscript AI-rhetoric, placeholder, and submission-gate audit rules
+# Used by scripts/audit_manuscript.py
+
+abstract:
+  max_words: 250
+  min_words: 100
+  warn_on_placeholder: true
+
+forbidden_placeholders:
+  - "TODO"
+  - "TBD"
+  - "XXX"
+  - "FIXME"
+  - "REPLACE THIS"
+  - "Replace this paragraph"
+  - "Lorem ipsum"
+
+ai_cliche_phrases:
+  - "delve into"
+  - "tapestry"
+  - "testament to"
+  - "groundbreaking"
+  - "paradigm shift"
+  - "game-changing"
+  - "pivotal role"
+  - "crucial role"
+  - "it is worth noting that"
+  - "in today's fast-paced world"
+  - "navigate the complexities"
+  - "shed light on"
+  - "unlock the potential"
+  - "seamless integration"
+  - "holistic approach"
+  - "multifaceted"
+  - "ever-evolving"
+  - "leverage"
+  - "underscore the importance"
+  - "a plethora of"
+
+overclaim_patterns:
+  - "proves definitively"
+  - "undeniably proves"
+  - "beyond a shadow of a doubt"
+  - "revolutionary"
+  - "unprecedented breakthrough"
+
+anonymization_forbidden_tokens:
+  - "Koichi Yamane"
+  - "Yamane"
+  - "0009-0007-8227-5727"
+  - "netch-git/wfh-intensity-retention-meta"
+  - "ky.netch@gmail.com"
