@@ -112,7 +112,13 @@ def fetch_openalex(
             req_params["per-page"] = page_size
             req_params["cursor"] = cursor
             resp = requests.get(OPENALEX_WORKS_URL, params=req_params, timeout=30)
-            resp.raise_for_status()
+            if not resp.ok:
+                safe_msg = f"OpenAlex API request failed with HTTP {resp.status_code}"
+                if resp.status_code == 401:
+                    safe_msg += " (invalid or unauthorized OPENALEX_API_KEY)."
+                elif resp.status_code == 429:
+                    safe_msg += " (rate limited; set a valid OPENALEX_API_KEY)."
+                raise RuntimeError(safe_msg)
             payload = resp.json()
             results = payload.get("results", [])
             if not results:
